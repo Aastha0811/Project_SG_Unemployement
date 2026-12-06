@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Number That Hides Two Problems: Singapore's Unemployment Story</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="topbar">
+  <div class="brand">SG Unemployment <span>Story</span></div>
+  <nav id="chapnav">
+    <a href="#ch0">Headline</a><a href="#ch1">Who</a><a href="#ch2">How long</a><a href="#ch3">Degrees</a><a href="#ch4">Courses</a><a href="#ch5">People or jobs</a><a href="#ch6">COVID</a><a href="#ch7">So what</a><a href="#ch8">Beyond age</a><a href="#notes">Method</a>
+  </nav>
+  <div id="progress"></div>
+</div>
+<div id="filterbar" role="toolbar" aria-label="Filters for every chart">
+  <span class="fbl">Filters for every chart:</span>
+  <span class="fg"><span class="fgl">Sex</span><span class="seg" data-filter="sex"><button data-v="all" class="on">All</button><button data-v="0">Male</button><button data-v="1">Female</button></span></span>
+  <span class="fg"><span class="fgl">Qualification</span><span class="seg" data-filter="qual"><button data-v="all" class="on">All</button><button data-v="deg">Degree</button><button data-v="non">Non-degree</button></span></span>
+  <span class="fg"><span class="fgl">Long-term means</span><span class="seg" data-filter="lt"><button data-v="25" class="on">25+ weeks</button><button data-v="52">52+ weeks</button></span></span>
+  <span class="fbh">Chips on each chart show which filters apply</span>
+</div>
+
+<header class="hero" id="top">
+  <div>
+    <p class="kicker">A data story · Singapore residents · 2015–2025</p>
+    <h1>The number that hides <em>two problems</em></h1>
+    <p class="lede">Singapore's unemployment rate ended 2025 at <b>2.9%</b>, below its pre-COVID level. By the headline, the job market has healed. But the headline is an average, and averages hide people: who is out of work, who stays out, and why.</p>
+    <p class="meta">The filter bar at the top (Sex, Qualification, Long-term) applies to every chart. Each chart also carries its own filters, a legend that toggles lines on and off, and the full data table behind it.</p>
+    <a class="scrollcue" href="#ch0"><i></i>The story, in eight chapters</a>
+  </div>
+  <div class="herofig">
+    <p class="big" id="heroBig">0</p>
+    <p class="bigcap">residents were unemployed in June 2025. <b>Each dot is 1,000 people</b>, coloured by age.</p>
+    <svg id="heroDots" role="img" aria-label="Unit chart of unemployed residents by age group, June 2025"></svg>
+    <div class="legend" id="heroLegend"></div>
+  </div>
+</header>
+
+<!-- ===== Chapter 0: Headline ===== -->
+<section id="ch0">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">0</span>
+    <div class="ci-title">
+    <div class="num">The headline</div>
+    <h2>Is unemployment getting better?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">Is Singapore's unemployment improving, and what does the overall rate hide?</p>
+    <p>The most quoted figure is the resident unemployment rate, published every quarter by the Ministry of Manpower.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="headline">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Five years of almost no change</h4><p>From 2015 to 2019 the rate stayed in a narrow band around <span class="hl">3.0%</span>. For a labour force of over two million residents, that is low by world standards.</p></div></div>
+      <div class="step"><div class="card"><h4>COVID-19 breaks the pattern</h4><p>Border closures and the 2020 Circuit Breaker pushed unemployment to <span class="hl">4.6% in September 2020</span>, the highest in the series. That is roughly 30,000 more residents out of work within a few months.</p></div></div>
+      <div class="step"><div class="card"><h4>A full recovery</h4><p>By 2022 the rate was back under 3%. It closed 2025 at <span class="hl">2.9%</span>, slightly below the pre-COVID average. On this measure, the story ends well.</p></div></div>
+      <div class="step"><div class="card"><h4>One line, many different experiences</h4><p>Split by age, the same labour force tells a different story. <span class="dot" style="background:var(--young)"></span><b>Younger residents (15–29)</b> are unemployed at roughly <span class="hl">twice the rate</span> of everyone else, in every year from 2015 to 2025.</p><p>That gap is the starting point of this story.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 1: Who ===== -->
+<section id="ch1">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">1</span>
+    <div class="ci-title">
+    <div class="num">Chapter 1</div>
+    <h2>Who is most likely to be unemployed?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">Which age group has the highest unemployment rate, and does that differ for men and women?</p>
+    <p>Unemployment risk is not spread evenly. Age is the biggest divider, and sex shifts the picture within each age group.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="who">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Three groups, three levels</h4><p>Each line is the June unemployment rate for one age group. <span class="dot" style="background:var(--middle)"></span>Middle-aged (30–49) and <span class="dot" style="background:var(--older)"></span>older (50+) residents sit close together, around 3%.</p></div></div>
+      <div class="step"><div class="card"><h4>The young are always on top</h4><p><span class="dot" style="background:var(--young)"></span>Younger residents average about <span class="hl">7.3%</span>, more than double the other groups. Their rate jumped to <span class="hl">9.9% in 2020</span>.</p><p>Many are looking for their <b>first</b> job, or moving between short contracts, internships and study. Every move between jobs adds a short spell of unemployment.</p></div></div>
+      <div class="step"><div class="card"><h4>Men and women</h4><p>Each row compares <span class="dot" style="background:var(--men)"></span>men and <span class="dot" style="background:var(--women)"></span>women. Over 2015–2025, <b>young women</b> had the highest rate of any group: about 7.9%, against 6.8% for young men.</p><p>Among <b>older</b> residents the pattern flips, and men are slightly more likely to be unemployed.</p></div></div>
+      <div class="step"><div class="card"><h4>The gender gap is closing</h4><p>In 2025, young women's rate (5.7%) fell <b>below</b> young men's (6.4%) for the first time in the series.</p><p>The Sex and Qualification filters in the top bar apply to this chart and to every other chart that has those splits.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 2: How long ===== -->
+<section id="ch2">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">2</span>
+    <div class="ci-title">
+    <div class="num">Chapter 2</div>
+    <h2>Who struggles longest to get back to work?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">Which age group is most likely to stay unemployed for 25 weeks or more, and how quickly do people find jobs?</p>
+    <p>A high rate is one problem. Staying stuck is another. A few weeks between jobs is very different from half a year without work.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="duration">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>100 unemployed people from each age group</h4><p>Each grid holds 100 squares. Each square is 1% of that group's unemployed residents, 2015–2025 combined.</p></div></div>
+      <div class="step"><div class="card"><h4>How long they have been searching</h4><p>Light squares found work fast, in under 5 weeks. Mid-grey squares have been looking for 5 to 24 weeks. <b style="color:var(--accent)">Red squares</b> have been unemployed for <b>25 weeks or more</b>, which is MOM's definition of <i>long-term unemployed</i>.</p></div></div>
+      <div class="step"><div class="card"><h4>The pattern reverses</h4><p>Out of every 100 unemployed residents, about <span class="hl">9 young</span>, <span class="hl">19 middle-aged</span> and <span class="hl">28 older</span> people are long-term unemployed.</p><p>The group least likely to <i>lose</i> a job is the one most likely to get <b>stuck</b> once it does. Older jobseekers face age bias and skills that no longer match what employers ask for.</p></div></div>
+      <div class="step"><div class="card"><h4>Not a one-off</h4><p>Year after year, the <span class="dot" style="background:var(--older)"></span>older line stays highest. The young line rises in 2024–25: even young people are now taking longer to find work.</p><p>With <b>Long-term means</b> set to 52+ weeks, the chart shows people out of work for a full year or more.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 3: Degree ===== -->
+<section id="ch3">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">3</span>
+    <div class="ci-title">
+    <div class="num">Chapter 3</div>
+    <h2>How does unemployment differ for people with and without a degree?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">How big is the gap between degree and non-degree holders in each age group, and did it widen or shrink in 2020–2021?</p>
+    <p>The common belief is that a degree means safety. The data shows that it depends on age.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="degree">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Degree vs no degree, side by side</h4><p>In each panel, the <b>solid line</b> is degree holders and the <b>dashed line</b> is everyone else. <span style="background:#cfe5d8;padding:0 4px;border-radius:3px">Green shading</span> marks years when degree holders have <i>lower</i> unemployment. <span style="background:#f6cfc4;padding:0 4px;border-radius:3px">Red shading</span> marks years when they have <i>higher</i> unemployment.</p></div></div>
+      <div class="step"><div class="card"><h4>For the young, a coin toss</h4><p>For under-30s, the two lines cross back and forth, so there is no consistent gap between degree holders and everyone else. The 15–29 group includes students and early school leavers, so read the degree gap here with care.</p></div></div>
+      <div class="step"><div class="card"><h4>In mid-career, degree holders have lower unemployment</h4><p>For 30–49 year olds, degree holders have lower unemployment <b>every year</b>. It seems that experience and qualification are correlated with a better employment rate in this age range.</p></div></div>
+      <div class="step"><div class="card"><h4>After 50, it flips</h4><p>Older degree holders are usually <span class="hl">more</span> likely to be unemployed than older non-graduates. Senior professional and management roles may be affected by restructuring, with fewer similar roles to move into, but the data cannot confirm this.</p><p>One caveat: older non-graduates who lose jobs may stop looking altogether, and people not looking for work are not counted as unemployed.</p></div></div>
+      <div class="step"><div class="card"><h4>COVID widened the gap</h4><p>In the 2020–21 shock, non-graduates took the bigger hit. Young non-graduates reached <span class="hl">11.5% in 2020</span>, against 7.4% for young graduates. For the middle group, the gap peaked in 2021.</p><p>In a crisis, degree holders <b>did</b> perform better than non-degree holders, at least until age 50.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 4: Courses ===== -->
+<section id="ch4">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">4</span>
+    <div class="ci-title">
+    <div class="num">Chapter 4</div>
+    <h2>Which course types have weaker job outcomes?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">Which course types have the most graduates not employed, or not in full-time permanent jobs?</p>
+    <p>Job outcomes differ across degrees. The Graduate Employment Survey follows fresh graduates of Singapore's six autonomous universities about six months after their final exams.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="ges">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Before COVID, a clear ranking</h4><p>In 2019, <b>Arts, Design &amp; Media</b> and <b>Humanities</b> graduates were the most likely to be without a job six months on. <b>Health Sciences</b> and <b>Info &amp; Digital Tech</b> graduates were almost all employed.</p></div></div>
+      <div class="step"><div class="card"><h4>Employed is not the same as secure</h4><p>The measure <b>not in a full-time permanent job</b> counts contracts, part-time work and freelancing. In 2020, <span class="hl">over half of Arts graduates</span> and 45% of Science graduates did not land permanent roles.</p><p>Employers kept hiring, but on short contracts that were easy to end. This is the "perceived job security" problem.</p></div></div>
+      <div class="step"><div class="card"><h4>2021: tech graduates at their best</h4><p><b>Info &amp; Digital Tech</b> graduates had their best result: only <span class="hl">3%</span> were not employed.</p></div></div>
+      <div class="step"><div class="card"><h4>2024: even "safe" degrees wobble</h4><p>By 2024, the share of tech graduates not employed had risen to <span class="hl">13.4%</span>, more than four times the 2021 level. The dark tick on each bar marks that course's 2021 value. Almost every cluster is worse than in 2021: graduates are entering a slower, more selective market.</p></div></div>
+      <div class="step"><div class="card"><h4>2013 to 2024 in full</h4><p>Across twelve survey years, the ranking shifts but rarely reverses: arts and humanities stay near the top, health sciences near the bottom. The survey has no male/female split.</p><p>Education graduates sit at 0% because most are trained teachers already placed by MOE.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 5: People or jobs ===== -->
+<section id="ch5">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">5</span>
+    <div class="ci-title">
+    <div class="num">Chapter 5</div>
+    <h2>Is it the people, or the jobs?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">Which past jobs and industries have the highest unemployment for each age group, and were there enough vacancies to go around?</p>
+    <p>Qualifications are one side. The other side is demand: whether there were enough jobs, and the right kind.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="jobs">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Where the unemployed worked before</h4><p>This chart shows the unemployment rate by a person's <b>previous job</b>, with one dot per age group. <b>Clerical</b> and <b>service &amp; sales</b> workers have the highest rates, about 5–6%. These are routine roles that automation and digitalisation are replacing.</p><p>Managers and professionals have the lowest rates, although older ones who lose their jobs struggle, as Chapter 3 showed.</p></div></div>
+      <div class="step"><div class="card"><h4>By industry</h4><p><b>Accommodation &amp; food</b> and <b>information &amp; communications</b> lead. The first is seasonal, high-turnover work. The second is a fast-moving sector where skills date quickly.</p></div></div>
+      <div class="step"><div class="card"><h4>Were there enough jobs?</h4><p>This line shows job vacancies for every unemployed person. Above <b>1.0</b>, open jobs outnumber jobseekers.</p><p>Before COVID it hovered around 1. In 2020 it crashed to <span class="hl">0.52</span>, about one vacancy for every two jobseekers, then soared to <span class="hl">2.55 in 2022</span>. Since mid-2021 there have been <b>more jobs than unemployed people</b>.</p></div></div>
+      <div class="step"><div class="card"><h4>Unemployment and job openings by industry</h4><p>This chart combines both measures for each industry, for 2022–2025, when jobs outnumbered jobseekers.</p><p><b>Info &amp; comms</b>, <b>accommodation &amp; food</b>, <b>admin &amp; support</b> and <b>professional services</b> sit top-right: above-average unemployment <i>and</i> more than one vacancy per jobseeker. The jobs exist, yet unemployment is still above average. This may point to a mismatch between jobseekers and openings, such as in skills, pay or hours, but the data does not show the reason.</p><p><b>Wholesale &amp; retail</b> and <b>finance</b> sit bottom-right: there are fewer openings per jobseeker, so workers here may need to look at other industries.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 6: COVID ===== -->
+<section id="ch6">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">6</span>
+    <div class="ci-title">
+    <div class="num">Chapter 6</div>
+    <h2>How did COVID-19 shake the job market?</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">How did COVID affect unemployment in Singapore, and who recovered fastest?</p>
+    <p>COVID was a natural experiment: the same shock hit everyone at once. How each group responded shows who is resilient.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="covid">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Same shock, different recoveries</h4><p>Each group's unemployment rate is shown relative to its own 2019 level (2019 = 100). <span class="dot" style="background:var(--older)"></span>Older residents were hit hardest at first, rising <span class="hl">34%</span> above their 2019 level in 2020.</p><p><span class="dot" style="background:var(--middle)"></span>The middle group's peak came a year <b>later</b>, in 2021.</p></div></div>
+      <div class="step"><div class="card"><h4>Young people bounced back first</h4><p>The <span class="dot" style="background:var(--young)"></span>young recovered fastest. By 2025 their rate was <span class="hl">28% below</span> its 2019 level. Young workers are cheaper to hire, easier to retrain and more willing to switch fields.</p></div></div>
+      <div class="step"><div class="card"><h4>The great reversal</h4><p>Two panels share one timeline. Unemployment (top) peaked in late 2020. Vacancies per jobseeker (bottom) bottomed out in mid-2020, then <b>shot up</b> through 2021. The economy reopened while border rules still kept foreign workers out.</p><p>By late 2021, jobs were plentiful again but unemployment had not fully fallen: the mismatch from Chapter 5, in motion.</p></div></div>
+      <div class="step"><div class="card"><h4>Which industries shed the most</h4><p>The bars show the change in unemployed residents who last worked in each industry, June 2020 vs June 2019. <b>Wholesale &amp; retail</b>, <b>accommodation &amp; food</b> and <b>administrative &amp; support</b> (cleaning, security, travel agencies) added the most unemployed.</p></div></div>
+      <div class="step"><div class="card"><h4>A year later, the crisis had moved</h4><p>By June 2021, hospitality and the arts had recovered past 2019 levels. <b>Finance</b>, <b>wholesale &amp; retail</b> and <b>public administration &amp; education</b> still had thousands more unemployed. The crisis had moved from frontline work into office jobs.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapter 7: So what ===== -->
+<section id="ch7">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">7</span>
+    <div class="ci-title">
+    <div class="num">Chapter 7</div>
+    <h2>Two problems, not one</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">What does this mean for each group, and where should support go?</p>
+    <p>"How often" and "how long", placed on the same chart, reveal the hidden structure.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="sowhat">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>How often vs. how long</h4><p>The horizontal axis shows how likely a group is to be unemployed. The vertical axis shows how likely an unemployed person in that group is to be out for 25+ weeks.</p><p><span class="dot" style="background:var(--young)"></span>The young sit far right: <b>often, but briefly</b>. <span class="dot" style="background:var(--older)"></span>Older residents sit top-left: <b>rarely, but for a long time</b>.</p></div></div>
+      <div class="step"><div class="card"><h4>Every year tells the same story</h4><p>The faint trails trace each group from 2015 to 2025. The groups move around, but they never swap places. This is a <span class="hl">structural</span> pattern, not a COVID accident.</p><p>One headline rate cannot describe two problems this different, and one policy cannot fix both.</p></div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cards" id="groupCards"></div>
+  </div>
+</section>
+
+<!-- ===== Chapter 8: Beyond age ===== -->
+<section id="ch8">
+  <div class="chapter-intro">
+    <span class="big-n" aria-hidden="true">8</span>
+    <div class="ci-title">
+    <div class="num">Chapter 8</div>
+    <h2>Beyond age: qualifications and headcounts</h2>
+    </div>
+    <div class="ci-body">
+    <p class="q">Within each age group, which qualification levels face the most unemployment, and where are most unemployed people in absolute numbers?</p>
+    <p>Rates show risk. Qualification levels and headcounts show where the problem is concentrated.</p>
+    </div>
+  </div>
+  <div class="scrolly" data-chart="explore">
+    <div class="graphic"></div>
+    <div class="steps">
+      <div class="step"><div class="card"><h4>Young people without secondary education</h4><p>Among 15–29 year olds, those with <b>below-secondary</b> education have by far the highest unemployment: <span class="hl">11.2%</span> on average, peaking at 18.3% in 2020 and still 15.8% in 2025. Every other level had fallen to around 5–6% by 2025.</p><p>These groups are small, so their lines jump more from year to year.</p></div></div>
+      <div class="step"><div class="card"><h4>For older residents, the order reverses</h4><p>Among residents aged 50 and over, <b>diploma</b> (4.2%) and <b>degree</b> (3.9%) holders have the highest average rates. Those with below-secondary education have the lowest (3.0%, and 1.8% in 2025). This matches Chapter 3: after 50, degree holders do not have lower unemployment than non-degree holders.</p></div></div>
+      <div class="step"><div class="card"><h4>The rate is not the headcount</h4><p>In June 2025, <b>31,100</b> unemployed residents were aged 30–49, more than any other group, despite that group's low rate. It is simply the largest part of the labour force.</p><p>Young unemployment fell from <span class="hl">40,700 in 2020 to 20,300 in 2025</span>, roughly halving in five years.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <p class="kicker">Conclusion</p>
+  <h2>A healthy average, with problems under the surface</h2>
+  <p>Singapore's unemployment rate recovered from COVID, and there are now more vacancies than jobseekers. But averages hide people. Young residents lose jobs most often. Older residents stay out longest. A degree is correlated with lower unemployment in mid-career, but among those 50 and over, it is not. Routine clerical and service jobs are the most exposed. Even graduates of "safe" courses face a tougher market than in 2021.</p>
+  <p>The jobs exist. The challenge is matching people to them: fast, early support for the young, and patient, sustained help for older workers.</p>
+</section>
+
+<section class="notes" id="notes"></section>
+<footer>Data: Ministry of Manpower (MOM) and Ministry of Education (MOE), via data.gov.sg. Group project, data visualisation.</footer>
+
+<div id="tip"></div>
+<script src="d3.v7.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
